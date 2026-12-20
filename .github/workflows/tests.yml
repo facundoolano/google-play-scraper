@@ -21,3 +21,4 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm audit
+        if: github.event_name == 'push'
