@@ -15,4 +15,14 @@ describe('Similar method', () => {
         apps.map(assertValidApp);
       });
   });
+
+  it('should return the similar apps cluster instead of the developer\'s own apps', () => {
+    const appId = 'com.avg.cleaner';
+    return Promise.all([gplay.app({ appId }), gplay.similar({ appId })])
+      .then(([app, apps]) => {
+        apps.map(assertValidApp);
+        const otherDevelopers = apps.filter((similar) => similar.developer !== app.developer);
+        assert.isAbove(otherDevelopers.length, 0);
+      });
+  });
 });
