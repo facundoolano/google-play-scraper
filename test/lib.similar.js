@@ -17,11 +17,12 @@ describe('Similar method', () => {
   });
 
   it('should return the similar apps cluster instead of the developer\'s own apps', () => {
-    return gplay.similar({ appId: 'com.avg.cleaner' })
-      .then((apps) => {
+    const appId = 'com.avg.cleaner';
+    return Promise.all([gplay.app({ appId }), gplay.similar({ appId })])
+      .then(([app, apps]) => {
         apps.map(assertValidApp);
-        const developers = new Set(apps.map((app) => app.developer));
-        assert.isAbove(developers.size, 1);
+        const otherDevelopers = apps.filter((similar) => similar.developer !== app.developer);
+        assert.isAbove(otherDevelopers.length, 0);
       });
   });
 });
