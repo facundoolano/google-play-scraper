@@ -31,4 +31,13 @@ describe('options immutability', () => {
     return expectRejection(gplay.datasafety(options), 'appId missing')
       .then(() => assert.deepEqual(options, {}));
   });
+
+  it('does not add defaults to list options when validation fails', () => {
+    const options = { collection: 'invalid-collection' };
+
+    return expectRejection(
+      gplay.list(options),
+      'Invalid collection invalid-collection'
+    ).then(() => assert.deepEqual(options, { collection: 'invalid-collection' }));
+  });
 });
