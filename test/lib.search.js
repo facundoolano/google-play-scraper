@@ -65,6 +65,26 @@ describe('Search method', () => {
       assert.equal(apps.length, 65, 'should return as many apps as requested');
     }));
 
+  describe('price filter', () => {
+    it('should return only free apps when price is free', () =>
+      gplay.search({ term: 'minecraft', price: 'free' }).then((apps) => {
+        assert.isNotEmpty(apps);
+        assert.isTrue(apps.every((app) => app.free));
+      }));
+
+    // paid apps on a 100% discount are listed with price 0, so not every result has a price
+    it('should return paid apps when price is paid', () =>
+      gplay.search({ term: 'minecraft', price: 'paid' }).then((apps) => {
+        assert.isAbove(apps.filter((app) => app.price > 0).length, apps.length / 2);
+      }));
+
+    it('should return both free and paid apps when price is all', () =>
+      gplay.search({ term: 'minecraft', price: 'all' }).then((apps) => {
+        assert.isTrue(apps.some((app) => app.free));
+        assert.isTrue(apps.some((app) => app.price > 0));
+      }));
+  });
+
   describe('country and language specific', () => {
     describe('without more results section', () => {
       it('should fetch a valid application list for eu country', () => {
