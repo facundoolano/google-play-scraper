@@ -15,4 +15,13 @@ describe('Suggest method', () => {
     .then(([resultsEn, resultsFr]) => {
       assert.notSameOrderedMembers(resultsEn, resultsFr, `expected ${resultsEn} and ${resultsFr} not to be the same`);
     }));
+
+  it('should reject the promise when term is not passed', () =>
+    gplay.suggest({})
+      .then(() => {
+        throw Error('should not resolve');
+      })
+      .catch((err) => {
+        assert.equal(err.message, 'term missing');
+      }));
 });
