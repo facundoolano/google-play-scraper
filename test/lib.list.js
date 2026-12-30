@@ -162,8 +162,9 @@ describe('List method', () => {
         assert.isString(app.descriptionHTML);
         assert.isString(app.released);
 
-        assert.equal(app.genre, 'Action');
-        assert.equal(app.genreId, 'GAME_ACTION');
+        // the action chart can include apps whose main genre is another game genre
+        assert.isString(app.genre);
+        assert.match(app.genreId, /^GAME_/);
 
         assert.isString(app.version || '');
         assert.isString(app.size || '');
