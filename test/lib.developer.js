@@ -69,4 +69,13 @@ describe('Developer method', () => {
         });
       });
   }).timeout(15 * 1000);
+
+  it('should reject the promise when devId is not passed', () =>
+    gplay.developer()
+      .then(() => {
+        throw Error('should not resolve');
+      })
+      .catch((err) => {
+        assert.equal(err.message, 'devId missing');
+      }));
 });
