@@ -39,4 +39,18 @@ describe('Throttle tests', function () {
         assert.isAtMost(secondAndThirdReq, 3000);
       });
   });
+
+  it('should reject every failed call, including the queued ones', async function () {
+    const failing = throttled(() => Promise.reject(Error('request failed')), { limit: 1, interval: 50 });
+    const results = await Promise.allSettled([failing(), failing(), failing(), failing()]);
+    assert.deepEqual(results.map((result) => result.reason?.message), Array(4).fill('request failed'));
+  });
+
+  it('should keep working after a failed call', async function () {
+    let calls = 0;
+    const failOnce = () => ++calls <= 2 ? Promise.reject(Error('request failed')) : Promise.resolve('ok');
+    const req = throttled(failOnce, { limit: 1, interval: 50 });
+    const results = await Promise.allSettled([req(), req(), req(), req()]);
+    assert.deepEqual(results.map((result) => result.status), ['rejected', 'rejected', 'fulfilled', 'fulfilled']);
+  });
 });
