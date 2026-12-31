@@ -148,6 +148,7 @@ export interface IAppItemFullDetail extends IAppItem {
   contentRatingDescription: string
   adSupported: boolean
   released: string
+  published?: number
   updated: number
   version: string
   recentChanges: string
