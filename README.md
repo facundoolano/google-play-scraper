@@ -98,6 +98,7 @@ Results:
   contentRatingDescription: undefined,
   adSupported: false,
   released: undefined,
+  published: undefined,
   updated: 1576868577000,
   version: 'Varies with device',
   recentChanges: 'Improved offline translations with upgraded language downloads',

@@ -123,6 +123,14 @@ describe('App method', () => {
       });
   });
 
+  it('should fetch the published and updated dates', () => {
+    return gplay.app({ appId: 'com.whatsapp' })
+      .then((app) => {
+        assert.equal(new Date(app.published).getUTCFullYear(), 2010);
+        assert.isAbove(app.updated, app.published);
+      });
+  });
+
   it('should properly parse a VARY android version', () => {
     return gplay.app({ appId: 'com.facebook.katana' })
       .then((app) => {
