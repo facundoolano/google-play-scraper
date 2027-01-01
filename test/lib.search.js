@@ -27,6 +27,16 @@ describe('Search method', () => {
     });
   });
 
+  it('should return the summary of an exact match as plain text', () => {
+    return gplay
+      .search({ term: 'at&t' })
+      .then((apps) => {
+        const app = apps.find((a) => a.appId === 'com.att.myWireless');
+        assert.include(app.summary, 'AT&T');
+        assert.notInclude(app.summary, '&amp;');
+      });
+  });
+
   it('should validate the results number', function () {
     const count = 5;
     return gplay
