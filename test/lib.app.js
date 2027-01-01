@@ -73,6 +73,14 @@ const validateAppDetails = (app) => {
 };
 
 describe('App method', () => {
+  it('should return the summary as plain text', () => {
+    return gplay.app({ appId: 'com.att.myWireless' })
+      .then((app) => {
+        assert.include(app.summary, 'AT&T');
+        assert.notInclude(app.summary, '&amp;');
+      });
+  });
+
   it('should fetch valid application data', () => {
     return gplay.app({ appId: 'com.supercell.clashofclans' })
       .then((app) => {
